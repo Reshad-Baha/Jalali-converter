@@ -45,7 +45,7 @@ def arabic_numbers_converter(mystr):
 
 
 def jalali_converter(time):
-    jmonths = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله','میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت']
+    jmonths = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله', 'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت']
 
     time = timezone.localtime(time)
 
@@ -90,4 +90,26 @@ Render it directly in a Django template:
 
 ```html
 {{ article.jpublish }}
+```
+
+## also you can use
+
+```python
+>>> import jalali
+
+>>> jalali.Persian('1393-1-11').gregorian_string()
+'2014-3-31'
+>>> jalali.Persian(1393, 1, 11).gregorian_datetime()
+datetime.date(2014, 3, 31)
+>>> jalali.Persian('1393/1/11').gregorian_string("{}/{}/{}")
+'2014/3/31'
+>>> jalali.Persian((1393, 1, 11)).gregorian_tuple()
+(2014, 3, 31)
+
+>>> jalali.Gregorian('2014-3-31').persian_string()
+'1393-1-11'
+>>> jalali.Gregorian('2014,03,31').persian_tuple()
+(1393, 1, 11)
+>>> jalali.Gregorian(2014, 3, 31).persian_string("{0}")
+'1393'
 ```
